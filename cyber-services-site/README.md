@@ -2,8 +2,6 @@
 
 A modern, responsive website for a cyber and computer services business. Built with pure HTML, CSS, and JavaScript for easy deployment on GitHub Pages.
 
-![Website Preview](images/preview.png)
-
 ## Features
 
 - **5 Complete Pages:**
