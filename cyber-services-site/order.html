@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Place your order online for printing, scanning, CV writing, software installation, and other cyber services.">
+    <meta name="keywords" content="order online, cyber services, printing order, CV writing order">
+    <meta name="author" content="Cyber & Computer Services">
+    <meta name="theme-color" content="#0066ff">
+    
+    <title>Place Order | Cyber & Computer Services</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-laptop-code"></i>
+                <span>CYBER<span style="color: white;">SERVICES</span></span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="order.html" class="active">Place Order</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Order Section -->
+    <section class="order-section">
+        <div class="container order-container">
+            <div class="order-card fade-in">
+                <h2><i class="fas fa-shopping-cart" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Place Your Order</h2>
+                <p>Fill in the details below and we'll get back to you shortly.</p>
+                
+                <!-- Order Form -->
+                <form id="orderForm" action="https://formspree.io/f/YOUR_FORMSPREE_ID" method="POST" enctype="multipart/form-data">
+                    
+                    <!-- Customer Information -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name" class="form-label">
+                                <i class="fas fa-user" style="color: var(--primary-color); margin-right: 0.5rem;"></i>
+                                Customer Name <span>*</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                id="name" 
+                                name="name" 
+                                class="form-input" 
+                                placeholder="Enter your full name"
+                                required
+                            >
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone" class="form-label">
+                                <i class="fas fa-phone" style="color: var(--primary-color); margin-right: 0.5rem;"></i>
+                                Phone Number <span>*</span>
+                            </label>
+                            <input 
+                                type="tel" 
+                                id="phone" 
+                                name="phone" 
+                                class="form-input" 
+                                placeholder="e.g., 0798397024"
+                                required
+                            >
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="form-label">
+                            <i class="fas fa-envelope" style="color: var(--primary-color); margin-right: 0.5rem;"></i>
+                            Email Address
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input" 
+                            placeholder="your.email@example.com"
+                        >
+                        <p class="form-hint">Optional, but recommended for order updates</p>
+                    </div>
+                    
+                    <!-- Service Selection -->
+                    <div class="form-group">
+                        <label for="service" class="form-label">
+                            <i class="fas fa-list" style="color: var(--primary-color); margin-right: 0.5rem;"></i>
+                            Service Needed <span>*</span>
+                        </label>
+                        <select id="service" name="service" class="form-select" required>
+                            <option value="">-- Select a Service --</option>
+                            <option value="printing">Printing (KSh 5 per page)</option>
+                            <option value="scanning">Scanning (KSh 20 per page)</option>
+                            <option value="windows">Windows Installation (KSh 1,000)</option>
+                            <option value="office">Microsoft Office Installation (KSh 300)</option>
+                            <option value="games">Game Installation (KSh 300)</option>
+                            <option value="cv">CV Writing (KSh 300)</option>
+                            <option value="sticker-design">Sticker Design (KSh 300)</option>
+                            <option value="photo">Photo Editing (KSh 200)</option>
+                            <option value="sticker-printing">Sticker Printing (KSh 20 per sticker)</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Number of Pages (Conditional) -->
+                    <div class="form-group" id="pagesField" style="display: none;">
+                        <label for="pages" class="form-label">
+                            <i class="fas fa-file-alt" style="color: var(--primary-color); margin-right: 0.5rem;"></i>
+                            Number of Pages
+                        </label>
+                        <input 
+                            type="number" 
+                            id="pages" 
+                            name="pages" 
+                            class="form-input" 
+                            placeholder="e.g., 10"
+                            min="1"
+                        >
+                        <p class="form-hint">Required for printing and scanning services</p>
+                    </div>
+                    
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label for="description" class="form-label">
+                            <i class="fas fa-comment" style="color: var(--primary-color); margin-right: 0.5rem;"></i>
+                            Description of Request
+                        </label>
+                        <textarea 
+                            id="description" 
+                            name="description" 
+                            class="form-textarea" 
+                            placeholder="Please provide details about your order. For example: color printing, specific paper size, urgency, etc."
+                            rows="4"
+                        ></textarea>
+                    </div>
+                    
+                    <!-- File Upload -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-upload" style="color: var(--primary-color); margin-right: 0.5rem;"></i>
+                            Upload File
+                        </label>
+                        <div class="file-upload">
+                            <input 
+                                type="file" 
+                                id="fileUpload" 
+                                name="attachment" 
+                                class="file-input"
+                                accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.gif,.zip,.rar"
+                            >
+                            <label for="fileUpload" class="file-label">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Click to upload or drag and drop</span>
+                                <small>Supported: PDF, DOC, JPG, PNG (Max 10MB)</small>
+                            </label>
+                        </div>
+                        <p id="fileName" class="file-name"></p>
+                        <p class="form-hint">Upload documents, photos, or any relevant files for your order</p>
+                    </div>
+                    
+                    <!-- Delivery Option -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-truck" style="color: var(--primary-color); margin-right: 0.5rem;"></i>
+                            Delivery Option
+                        </label>
+                        <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="radio" name="delivery" value="pickup" checked style="accent-color: var(--primary-color);">
+                                <span style="color: var(--text-secondary);">Pickup from shop</span>
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                <input type="radio" name="delivery" value="email" style="accent-color: var(--primary-color);">
+                                <span style="color: var(--text-secondary);">Email delivery (digital only)</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary btn-large form-submit">
+                        <span class="spinner"></span>
+                        <span class="btn-text">
+                            <i class="fas fa-paper-plane"></i> Submit Order
+                        </span>
+                    </button>
+                </form>
+                
+                <!-- Success Message (Hidden by default) -->
+                <div class="success-message">
+                    <div class="success-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h3>Order Submitted Successfully!</h3>
+                    <p>Thank you for your order. We will contact you shortly to confirm the details.</p>
+                    <p style="margin-top: 1rem;">Order reference: <strong id="orderRef">#ORD-0000</strong></p>
+                    <div style="margin-top: 2rem;">
+                        <a href="index.html" class="btn btn-primary">
+                            <i class="fas fa-home"></i> Back to Home
+                        </a>
+                        <a href="order.html" class="btn btn-secondary" style="margin-left: 1rem;">
+                            <i class="fas fa-plus"></i> New Order
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Alternative Contact -->
+                <div class="alt-contact">
+                    <p>Prefer to order via WhatsApp?</p>
+                    <a href="https://wa.me/254798397024?text=Hello,%20I%20want%20to%20place%20an%20order%20for%20your%20cyber%20services." 
+                       class="whatsapp-btn" 
+                       target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                        Order via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-laptop-code" style="color: var(--primary-color); margin-right: 0.5rem;"></i> Cyber & Computer Services</h4>
+                    <p>Your trusted partner for all cyber and digital services.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="order.html">Place Order</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p><i class="fas fa-phone" style="color: var(--primary-color); margin-right: 0.5rem;"></i> 0798397024</p>
+                    <p><i class="fas fa-envelope" style="color: var(--primary-color); margin-right: 0.5rem;"></i> ngaristephenn@gmail.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Cyber & Computer Services. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/254798397024?text=Hello,%20I%20want%20to%20place%20an%20order%20for%20your%20cyber%20services." 
+       class="whatsapp-float" 
+       target="_blank"
+       aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Chat with us on WhatsApp</span>
+    </a>
+
+    <!-- Custom JavaScript -->
+    <script src="js/script.js"></script>
+    
+    <!-- Generate Order Reference -->
+    <script>
+        // Generate random order reference
+        document.getElementById('orderRef').textContent = '#ORD-' + Math.floor(1000 + Math.random() * 9000);
+        
+        // Pre-select service from URL parameter
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const service = urlParams.get('service');
+            if (service) {
+                const serviceSelect = document.getElementById('service');
+                serviceSelect.value = service;
+                // Trigger change event to show pages field if needed
+                serviceSelect.dispatchEvent(new Event('change'));
+            }
+        });
+    </script>
+</body>
+</html>
